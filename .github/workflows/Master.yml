@@ -1,4 +1,4 @@
-name: Sync Upstream ElNino (Keep Scorpion Branding)
+name: Scorpion Branding
 
 on:
   schedule:
@@ -19,21 +19,18 @@ jobs:
 
       - name: Fetch Upstream ElNino
         run: |
+          HOST="github.com"
+          REPO="BreadJS/elnino.git"
           git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@https://github.com"
-          git remote add upstream https://github.com
+          git config user.email "github-actions[bot]@users.noreply.${HOST}"
+          git remote add upstream "https://${HOST}/${REPO}"
           git fetch upstream
 
       - name: Sync Files While Protecting Branding
         run: |
-          # Detect upstream default branch (main or master)
           UPSTREAM_BRANCH=$(git remote show upstream | awk '/HEAD branch/ {print $NF}')
-          
-          # Overwrite everything from upstream except your protected files and workflows
           git checkout upstream/$UPSTREAM_BRANCH -- .
-          
-          # Restore your custom branding & workflow files so they are never overwritten
-          git checkout HEAD -- index.html styles.css project-logo.png .github/workflows/sync-elnino.yml 2>/dev/null || true
+          git checkout HEAD -- index.html styles.css project-logo.png .github/workflows/ 2>/dev/null || true
 
       - name: Commit and Push Updates
         run: |
