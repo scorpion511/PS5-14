@@ -168,7 +168,6 @@ h1 {
 .community-thanks {
   display: flex;
   flex-direction: column;
-  max-width: 240px;
   padding-left: 20px;
   border-left: 1px solid var(--line);
   color: var(--muted);
@@ -176,6 +175,7 @@ h1 {
   line-height: 1.4;
   text-align: left;
 }
+
 
 .community-thanks strong { color: #c9e5f8; font-weight: 650; }
 
