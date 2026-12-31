@@ -1,6 +1,6 @@
-# ElNino
+# SCORPION PS5
 
-A PS5 WebKit jailbreak chain for firmware **14.42**, **14.40**, **14.23**, **14.22**, **14.20**, **14.10** and **14.00**, by **BreadJS**, **Ascend** & **GK1899**.
+A SCORPION-branded presentation of the original PS5 WebKit jailbreak chain for firmware **14.42**, **14.40**, **14.23**, **14.22**, **14.20**, **14.10** and **14.00**, by **BreadJS**, **Ascend** & **GK1899**.
 
 Open the page in the PS5 browser and the chain runs automatically — all output
 shows live in the on-screen **Logs** panel. It runs on any plain static/HTTPS
@@ -14,7 +14,7 @@ served at the site root.
    **Secondary DNS** empty.
 2. Open the **User's Guide** from Settings — with the DNS set, this opens the
    browser.
-3. In that browser, go to **`https://breadjs.github.io/elnino/`**. The chain
+3. In that browser, open your published SCORPION site. For this repository, the usual GitHub Pages address is **`https://scorpion511.github.io/PS5-14/`** (if GitHub Pages is enabled for `main` / root). The chain
    starts on its own — watch the Logs panel.
 
 ## Supported firmware
