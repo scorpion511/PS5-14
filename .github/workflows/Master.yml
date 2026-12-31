@@ -1,0 +1,46 @@
+name: Sync Upstream ElNino (Keep Scorpion Branding)
+
+on:
+  schedule:
+    - cron: '0 */6 * * *' # Runs automatically every 6 hours
+  workflow_dispatch:       # Allows manual trigger from the Actions tab
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Scorpion Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch Upstream ElNino
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@https://github.com"
+          git remote add upstream https://github.com
+          git fetch upstream
+
+      - name: Sync Files While Protecting Branding
+        run: |
+          # Detect upstream default branch (main or master)
+          UPSTREAM_BRANCH=$(git remote show upstream | awk '/HEAD branch/ {print $NF}')
+          
+          # Overwrite everything from upstream except your protected files and workflows
+          git checkout upstream/$UPSTREAM_BRANCH -- .
+          
+          # Restore your custom branding & workflow files so they are never overwritten
+          git checkout HEAD -- index.html styles.css project-logo.png .github/workflows/sync-elnino.yml 2>/dev/null || true
+
+      - name: Commit and Push Updates
+        run: |
+          git add -A
+          if ! git diff --staged --quiet; then
+            git commit -m "Sync exploit updates from BreadJS/elnino (preserved Scorpion branding)"
+            git push
+          else
+            echo "Already up to date with BreadJS/elnino."
+          fi
